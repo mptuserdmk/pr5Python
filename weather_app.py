@@ -7,7 +7,9 @@ def get_weather(city):
     url = "https://api.openweathermap.org/data/2.5/weather"
     params = {"q": city, "appid": API_KEY, "units": "metric", "lang": "ru"}
     try:
-        response = requests.get(url, params=params, timeout=5)
+        session = requests.Session()
+        session.trust_env = False
+        response = session.get(url, params=params, timeout=10)
         
         if response.status_code == 401:
             print("Ошибка: Неверный API-ключ")
